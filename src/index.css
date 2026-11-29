@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  
+  body {
+    @apply bg-[#080d1a] text-slate-100 min-h-screen font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Ultra-Visible High-Contrast & Focus Indicators */
+  *:focus-visible {
+    outline: 4px solid #facc15 !important;
+    outline-offset: 4px !important;
+    box-shadow: 0 0 0 7px rgba(0, 0, 0, 0.9) !important;
+    border-radius: 8px;
+  }
+
+  /* High contrast mode (WCAG AAA compliant: > 7:1) */
+  .high-contrast {
+    filter: contrast(135%);
+  }
+
+  .high-contrast * {
+    border-color: #facc15 !important;
+  }
+
+  .high-contrast button:hover,
+  .high-contrast button:focus {
+    background-color: #facc15 !important;
+    color: #000000 !important;
+  }
+
+  /* Ultra OLED Pure Black High Contrast Mode */
+  .ultra-contrast {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+  }
+
+  .ultra-contrast .card-element {
+    background-color: #000000 !important;
+    border: 3px solid #ffff00 !important;
+    box-shadow: 0 0 16px rgba(255, 255, 0, 0.2) !important;
+  }
+
+  .ultra-contrast input,
+  .ultra-contrast select,
+  .ultra-contrast textarea {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffff00 !important;
+  }
+
+  .ultra-contrast button {
+    border: 2px solid #ffff00 !important;
+  }
+}
+
+/* Touch friendly minimum heights (AAA accessibility target: >= 48px to 52px) */
+.touch-target {
+  min-height: 52px;
+  min-width: 52px;
+}
+
+/* Screen reader announcement container */
+.sr-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link styling */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  background-color: #facc15;
+  color: #000000;
+  padding: 0.75rem 1.5rem;
+  font-weight: 800;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.8);
+  border: 3px solid #000000;
+  transition: top 0.2s ease-in-out;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
